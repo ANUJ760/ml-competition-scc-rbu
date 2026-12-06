@@ -1,0 +1,89 @@
+{
+  "checks": {
+    "row_count": 308267,
+    "expected_rows": 308267,
+    "exact_308267": true,
+    "columns_exact": true,
+    "no_nulls": true,
+    "id_unique": true,
+    "ids_exact_match_order": true,
+    "target_is_int": true,
+    "target_values_0_to_6": true,
+    "reload_ok": true
+  },
+  "distributions": {
+    "train_counts": [
+      48474,
+      71823,
+      13952,
+      1103,
+      3580,
+      6806,
+      4262
+    ],
+    "train_pct": [
+      32.316,
+      47.882,
+      9.301,
+      0.735,
+      2.387,
+      4.537,
+      2.841
+    ],
+    "oof_pred_counts": [
+      48159,
+      72066,
+      13932,
+      1099,
+      3661,
+      6831,
+      4252
+    ],
+    "oof_pred_pct": [
+      32.106,
+      48.044,
+      9.288,
+      0.733,
+      2.441,
+      4.554,
+      2.835
+    ],
+    "cv_sub_counts": [
+      166907,
+      121065,
+      4118,
+      108,
+      2313,
+      2438,
+      11318
+    ],
+    "cv_sub_pct": [
+      54.144,
+      39.273,
+      1.336,
+      0.035,
+      0.75,
+      0.791,
+      3.671
+    ],
+    "final_sub_counts": [
+      165211,
+      122756,
+      4135,
+      108,
+      2341,
+      2444,
+      11272
+    ],
+    "final_sub_pct": [
+      53.593,
+      39.821,
+      1.341,
+      0.035,
+      0.759,
+      0.793,
+      3.657
+    ],
+    "agreement_cv_vs_final_pct": 98.23
+  }
+}

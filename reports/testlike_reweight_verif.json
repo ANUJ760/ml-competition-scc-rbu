@@ -1,0 +1,39 @@
+{
+  "file_exists": true,
+  "columns_exact": true,
+  "row_count_matches_test": true,
+  "n_rows": 308267,
+  "expected_n_rows": 308267,
+  "no_nulls": true,
+  "id_unique": true,
+  "ids_match_test_exact_order": true,
+  "target_is_int": true,
+  "target_values_valid_0_to_6": true,
+  "pred_class_counts": {
+    "0": 163421,
+    "1": 123741,
+    "2": 4117,
+    "3": 105,
+    "4": 2023,
+    "5": 2429,
+    "6": 12431
+  },
+  "pred_class_pct": {
+    "0": 53.013,
+    "1": 40.141,
+    "2": 1.336,
+    "3": 0.034,
+    "4": 0.656,
+    "5": 0.788,
+    "6": 4.033
+  },
+  "ALL_PASSED": true,
+  "parallel_refit_duration_s": 869.041,
+  "parallel_refit_peak_vram_mb": 5987.0,
+  "cv_vs_refit_agreement": 0.979012,
+  "selected_oof_blend": "unw_logloss_avg",
+  "model_seeds": [
+    42,
+    1024
+  ]
+}

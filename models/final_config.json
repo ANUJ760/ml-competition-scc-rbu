@@ -1,0 +1,31 @@
+{
+  "ensemble_group": "ensemble_all",
+  "model_ids": [
+    "XGB5CV_fev2_d7_a035",
+    "XGB5CV_fev1_te_d7_a0",
+    "LGB5CV_fev1_l127_a035",
+    "CB5CV_fev2_d8_a035",
+    "NN5CV_ResNet_fev2_a025"
+  ],
+  "ensemble_method": "logreg_stack_logprob",
+  "weights": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ],
+  "postprocessing": "nested_logit",
+  "multipliers": null,
+  "logit_offsets": [
+    0.0,
+    -0.07706583028349079,
+    0.1548309847505821,
+    0.4661924718511863,
+    0.35817769082182,
+    0.1852239938879404,
+    -0.06019158027585606
+  ],
+  "nested_cv_macro_f1": 0.889212,
+  "submission_path": "/home/anuj/Downloads/ml-competition-scc-rbu/submissions/submission_final.csv"
+}

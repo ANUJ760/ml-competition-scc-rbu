@@ -1,0 +1,11 @@
+numpy==2.5.2
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+torch==2.14.0+cu130
+lightgbm==4.7.0
+xgboost==3.4.1
+catboost==1.2.10
+matplotlib==3.11.1
+seaborn==0.13.2
+optuna==5.1.0

@@ -1,0 +1,16 @@
+# Python / runtime artifacts
+__pycache__/
+*.py[cod]
+*.log
+catboost_info/
+.serena/
+
+# Raw competition datasets (download / place locally in repo root)
+train.csv
+test.csv
+sample_submission.csv
+
+# Large binary probability arrays and generated artifacts
+*.npy
+*.zip
+submissions/

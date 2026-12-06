@@ -1,0 +1,89 @@
+{
+  "XGB5CV_fev2_d7_a035": {
+    "n_features": 80,
+    "cat_cols": [
+      "f11",
+      "f13",
+      "f11_f13"
+    ],
+    "cols_match_cv": true,
+    "cols_match_full": true,
+    "dtypes_match": true,
+    "num_nulls_test": 0,
+    "cat_unseen_or_nan_test": {
+      "f11": 0,
+      "f13": 701,
+      "f11_f13": 701
+    }
+  },
+  "XGB5CV_fev1_te_d7_a0": {
+    "n_features": 55,
+    "cat_cols": [
+      "f11",
+      "f13",
+      "f11_f13"
+    ],
+    "cols_match_cv": true,
+    "cols_match_full": true,
+    "dtypes_match": true,
+    "num_nulls_test": 0,
+    "cat_unseen_or_nan_test": {
+      "f11": 0,
+      "f13": 701,
+      "f11_f13": 701
+    }
+  },
+  "LGB5CV_fev1_l127_a035": {
+    "n_features": 41,
+    "cat_cols": [
+      "f11",
+      "f13",
+      "f11_f13"
+    ],
+    "cols_match_cv": true,
+    "cols_match_full": true,
+    "dtypes_match": true,
+    "num_nulls_test": 0,
+    "cat_unseen_or_nan_test": {
+      "f11": 0,
+      "f13": 701,
+      "f11_f13": 701
+    }
+  },
+  "CB5CV_fev2_d8_a035": {
+    "n_features": 80,
+    "cat_cols": [
+      "f11",
+      "f13",
+      "f11_f13"
+    ],
+    "cols_match_cv": true,
+    "cols_match_full": true,
+    "dtypes_match": true,
+    "num_nulls_test": 0,
+    "cat_unseen_or_nan_test": {
+      "f11": 0,
+      "f13": 0,
+      "f11_f13": 0
+    }
+  },
+  "NN5CV_ResNet_fev2_a025": {
+    "n_features": 35,
+    "cat_cols": [
+      "f11",
+      "f13",
+      "f11_f13"
+    ],
+    "cols_match_cv": true,
+    "cols_match_full": true,
+    "dtypes_match": true,
+    "num_nulls_test": 0,
+    "cat_unseen_or_nan_test": {
+      "unseen_idx_0_counts": [
+        0,
+        701,
+        701
+      ]
+    }
+  }
+}

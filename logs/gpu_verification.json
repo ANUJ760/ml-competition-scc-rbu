@@ -1,0 +1,57 @@
+{
+  "baseline_gpu": {
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "driver_version": "615.71.09",
+    "mem_used_mb": 106.0,
+    "mem_total_mb": 8188.0,
+    "gpu_util_pct": 1.0
+  },
+  "libraries": {
+    "pytorch": {
+      "version": "2.14.0+cu130",
+      "cuda_available": true,
+      "device_count": 1,
+      "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch_peak_alloc_mb": 136.12,
+      "checksum": -14.756607055664062,
+      "duration_s": 0.294,
+      "smi_peak_mem_mb": 367.0,
+      "smi_peak_util_pct": 1.0
+    },
+    "xgboost": {
+      "version": "3.4.1",
+      "configured_device": "cuda",
+      "booster_device": "cuda:0",
+      "updaters": [
+        "grow_gpu_hist"
+      ],
+      "enable_categorical": true,
+      "duration_s": 3.064,
+      "smi_peak_mem_mb": 461.0,
+      "smi_peak_util_pct": 93.0
+    },
+    "catboost": {
+      "version": "1.2.10",
+      "configured_device": "GPU:0",
+      "actual_task_type": "GPU",
+      "tree_count": 200,
+      "duration_s": 1.35,
+      "smi_peak_mem_mb": 7517.0,
+      "smi_peak_util_pct": 90.0
+    },
+    "lightgbm_gpu": {
+      "version": "4.7.0",
+      "configured_device": "gpu",
+      "duration_s": 11.694,
+      "smi_peak_mem_mb": 511.0,
+      "smi_peak_util_pct": 65.0
+    },
+    "lightgbm_cpu": {
+      "version": "4.7.0",
+      "configured_device": "cpu",
+      "duration_s": 8.023,
+      "smi_peak_mem_mb": 391.0,
+      "smi_peak_util_pct": 13.0
+    }
+  }
+}

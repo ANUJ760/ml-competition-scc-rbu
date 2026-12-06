@@ -1,0 +1,34 @@
+{
+  "file_exists": true,
+  "columns_exact": true,
+  "row_count_matches_test": true,
+  "n_rows": 308267,
+  "expected_n_rows": 308267,
+  "no_nulls": true,
+  "id_unique": true,
+  "ids_match_test_exact_order": true,
+  "target_is_int": true,
+  "target_values_valid_0_to_6": true,
+  "pred_class_counts": {
+    "0": 165211,
+    "1": 122756,
+    "2": 4135,
+    "3": 108,
+    "4": 2341,
+    "5": 2444,
+    "6": 11272
+  },
+  "pred_class_pct": {
+    "0": 53.593,
+    "1": 39.821,
+    "2": 1.341,
+    "3": 0.035,
+    "4": 0.759,
+    "5": 0.793,
+    "6": 3.657
+  },
+  "ALL_PASSED": true,
+  "refit_duration_s": 1363.854,
+  "refit_peak_vram_mb": 5985.0,
+  "cv_vs_refit_agreement": 0.963707
+}
