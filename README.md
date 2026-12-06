@@ -1,4 +1,4 @@
-# ML Competition — GPU-Accelerated Multiclass Classification Pipeline
+# ML Competition: GPU-Accelerated Multiclass Classification Pipeline
 
 Reproducible, GPU-accelerated multiclass classification pipeline (`7` classes: `0..6`, evaluated by **Macro-F1**) engineered to handle severe class imbalance, categorical interactions (`f11`, `f13`), random noise feature removal, and strong train-to-test distribution shift (`0.9203` 5-fold adversarial AUC).
 
@@ -41,7 +41,7 @@ For a step-by-step architecture breakdown, diagrams, and file-by-file walkthroug
 pip install -r requirements.txt
 ```
 
-> Place `train.csv` (`150,000` rows) and `test.csv` (`308,267` rows) in the repository root before running any scripts. Note that the competition `sample_submission.csv` only lists `120,000` IDs, while `test.csv` has `308,267` IDs (`500000`–`808266`); every script here predicts all `308,267` rows in exact `test.csv` order.
+> Place `train.csv` (`150,000` rows) and `test.csv` (`308,267` rows) in the repository root before running any scripts. Note that the competition `sample_submission.csv` only lists `120,000` IDs, while `test.csv` has `308,267` IDs (`500000`-`808266`); every script here predicts all `308,267` rows in exact `test.csv` order.
 
 ---
 
@@ -144,5 +144,5 @@ python3 src/refit_testlike_parallel.py
 
 `src/predict.py` and `src/verify_final_submission.py` enforce all required submission invariants:
 - Exact header `id,target`
-- Exact row count `308,267` matching `test.csv` in identical ID order (`500000`–`808266`)
+- Exact row count `308,267` matching `test.csv` in identical ID order (`500000`-`808266`)
 - Zero missing values, zero duplicate IDs, and integer predictions strictly in `0..6`

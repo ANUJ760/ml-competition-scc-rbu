@@ -11,8 +11,8 @@ This document describes the machine learning pipeline, the code changes, and the
 | Order | Submission File | Method | Local Validation Score (Macro-F1) | Public Score | Status |
 |---|---|---|---:|---:|---|
 | **First** | `submissions/submission_cv_ensemble.csv` | Initial 5-fold CV GBDT stacker (`gbdt4` + `nested_mult`, before 100%-data refit; later refreshed as CV backup) | `0.88858` (initial CV stacker) | **0.79000** | Baseline ensemble |
-| **Second** | `submissions/submission_final.csv` | Converged 5-model stacker (`ensemble_all` + `StandardScaler` + `LogisticRegression` + `nested_logit`) + 50% 100%-data refit | **`0.88921`** (full CV), `0.87559` (`iw10`), `0.80775` (`D9–D10`) | **0.803** | **Best submission** |
-| **Third** | `submissions/submission_testlike_reweighted.csv` | Reweighted probability average (`0.8318 LGB + 0.1605 NN + 0.0077 GBDTs`, `argmax`) + 50% parallel CPU/GPU 100%-data refit | `0.88854` (full CV), `0.87561` (`iw10`), `0.81903` (`D9–D10`) | **0.8002** | Lower than second |
+| **Second** | `submissions/submission_final.csv` | Converged 5-model stacker (`ensemble_all` + `StandardScaler` + `LogisticRegression` + `nested_logit`) + 50% 100%-data refit | **`0.88921`** (full CV), `0.87559` (`iw10`), `0.80775` (`D9-D10`) | **0.803** | **Best submission** |
+| **Third** | `submissions/submission_testlike_reweighted.csv` | Reweighted probability average (`0.8318 LGB + 0.1605 NN + 0.0077 GBDTs`, `argmax`) + 50% parallel CPU/GPU 100%-data refit | `0.88854` (full CV), `0.87561` (`iw10`), `0.81903` (`D9-D10`) | **0.8002** | Lower than second |
 
 **Recommendation:** Select **`submissions/submission_final.csv`** (**`0.803`** public score) as the final competition entry.
 
@@ -36,7 +36,7 @@ We inspected `train.csv` (`150,000` rows, `23` columns), `test.csv` (`308,267` r
 
 ## 4. Pipeline Architecture and Key Changes Made
 
-### Stage 1 — Noise Removal and Feature Engineering (`src/feature_engineering.py`)
+### Stage 1: Noise Removal and Feature Engineering (`src/feature_engineering.py`)
 
 We built a fold-safe `FeatureTransformer` that fits all statistics on training folds only:
 
@@ -49,14 +49,14 @@ We built a fold-safe `FeatureTransformer` that fits all statistics on training f
 - **`fe_v2`**: Added `7` additional fold-fitted linear residuals (`f01 ~ f14`, `f14 ~ f19`, `f05 ~ f14`, `f05 ~ f06`, `f00 ~ f02`, `f00 ~ f09`, `f01 ~ f19`) and group z-scores across all `11` continuous signal features.
   - *Measured effect:* XGBoost Macro-F1 increased to **`0.88012`** (at `alpha = 0`).
 
-### Stage 2 — Moderate Class Weighting (`alpha = 0.35`)
+### Stage 2: Moderate Class Weighting (`alpha = 0.35`)
 
 We tested class weights `w_c = (N / (7 * N_c)) ** alpha` for `alpha` in `{0.0, 0.25, 0.35, 0.5, 1.0}`:
 
 - Full balanced weights (`alpha = 1.0`) hurt generalization, especially on CatBoost (`0.84043` vs `0.87203`).
 - Moderate weights (`alpha = 0.35`) gave the best validation Macro-F1 on both XGBoost (**`0.88424`**) and CatBoost (**`0.87203`**).
 
-### Stage 3 — Five Diverse 5-Fold CV Models (25 Folds on RTX 4060)
+### Stage 3: Five Diverse 5-Fold CV Models (25 Folds on RTX 4060)
 
 We trained five diverse 5-fold Stratified CV models (`seed = 42`) and saved all out-of-fold (`*_oof.npy`) and test (`*_test.npy`) probabilities:
 
@@ -72,7 +72,7 @@ We trained five diverse 5-fold Stratified CV models (`seed = 42`) and saved all 
 - **Removing `f18`:** Dropping `f18` reduced XGBoost Macro-F1 from `0.88424` to `0.84826` (and hurt on an out-of-distribution top-30% `f18` split: `0.48939` vs `0.51200`). We kept `f18`.
 - **Pseudo-labeling:** Adding `41,759` high-confidence test rows degraded validation Macro-F1 (`0.88147` to `0.88130`), importance-weighted Macro-F1 (`0.87109` to `0.87017`), and `Q4` test-like Macro-F1 (`0.80986` to `0.80943`). We rejected pseudo-labeling.
 
-### Stage 4 — Stacker Fixes, Full-Data Refit, and Reweighting
+### Stage 4: Stacker Fixes, Full-Data Refit, and Reweighting
 
 1. **First submission (`submissions/submission_cv_ensemble.csv`, Public LB = `0.79000`):**
    - Initially generated from the 5-fold CV GBDT stacker (`gbdt4` + `nested_mult`, `0.88858` CV) using unscaled `LogisticRegression(max_iter=500)` without the neural network or 100%-data refit.
@@ -89,11 +89,11 @@ We trained five diverse 5-fold Stratified CV models (`seed = 42`) and saved all 
 
 1. **Why local CV (`0.8892`) is higher than the public score (`0.803`):**
    - Across `10` domain-similarity deciles (`D1` train-like to `D10` test-like), `submission_final.csv` accuracy stays flat (`92.23%` in `D1`, `92.09%` in `D10`), and log-loss stays stable (`0.2497` in `D1`, `0.2466` in `D10`).
-   - However, Macro-F1 drops to **`0.7928` (`D9`)** and **`0.8130` (`D10`)** (`D9–D10` combined = **`0.80775`**) because minority classes become very rare (`Class 3` drops to `6–8` rows per decile in `D9–D10`) and Classes `2, 4, 5` lose F1 under distribution shift. Because `65.79%` of `test.csv` lies past the `99th` percentile of training domain probability, `D9–D10` (`0.8078`) matches the public leaderboard (`0.803`).
+   - However, Macro-F1 drops to **`0.7928` (`D9`)** and **`0.8130` (`D10`)** (`D9-D10` combined = **`0.80775`**) because minority classes become very rare (`Class 3` drops to `6-8` rows per decile in `D9-D10`) and Classes `2, 4, 5` lose F1 under distribution shift. Because `65.79%` of `test.csv` lies past the `99th` percentile of training domain probability, `D9-D10` (`0.8078`) matches the public leaderboard (`0.803`).
 2. **Why Submission 2 (`0.803`) beat Submission 3 (`0.8002`):**
    - On the `57.61%` of `test.csv` rows with `f18 > -61.95` (out of training range), `NN5CV_ResNet` alone drifts toward Class `1` (`42.76%` Class `0` / `54.02%` Class `1`).
    - Submission 3 gave `NN5CV_ResNet` a direct `16.05%` weight (and `<0.8%` combined to XGBoost + CatBoost).
-   - Submission 2's `LogisticRegression` stacker properly filtered out the neural out-of-range drift (`64.41%` Class `0` on out-of-range test rows, matching GBDTs), gave meaningful weights to XGBoost and CatBoost, achieved lower log-loss in every decile `D1–D10`, and improved Class `4` prediction on `test.csv` (`2,341` vs `2,023` rows).
+   - Submission 2's `LogisticRegression` stacker properly filtered out the neural out-of-range drift (`64.41%` Class `0` on out-of-range test rows, matching GBDTs), gave meaningful weights to XGBoost and CatBoost, achieved lower log-loss in every decile `D1-D10`, and improved Class `4` prediction on `test.csv` (`2,341` vs `2,023` rows).
 
 ---
 
@@ -134,7 +134,7 @@ flowchart TD
 
 ---
 
-### Stage 1 — Hardware Check and Data Analysis
+### Stage 1: Hardware Check and Data Analysis
 
 1. **`src/verify_gpu.py`**: Tests real GPU execution before training begins.
    - `query_nvidia_smi()` and `monitor_during()` read GPU memory and GPU load during a synthetic workload.
@@ -148,7 +148,7 @@ flowchart TD
 
 ---
 
-### Stage 2 — Core Utilities, Validation, and Feature Engineering
+### Stage 2: Core Utilities, Validation, and Feature Engineering
 
 6. **`src/utils.py`**: Shared tools used by all trainers.
    - `track_resources()`: Measures runtime and peak GPU VRAM using `nvidia-smi`.
@@ -178,7 +178,7 @@ flowchart LR
 
 ---
 
-### Stage 3 — Baseline Reproduction and Feature/Weight Ablations
+### Stage 3: Baseline Reproduction and Feature/Weight Ablations
 
 9. **`src/baseline.py`**: Reproduces the preliminary `80:20` LightGBM and CatBoost benchmarks (`run_lgb_holdout`, `run_cb_holdout`) and runs the 5-fold LightGBM GPU baseline (`run_lgb_5fold_baseline`, Macro-F1 `0.84410`).
 10. **`src/train_xgboost.py`**: Contains `train_xgb_holdout()` and `train_xgb_kfold()`. Trains XGBoost on RTX 4060 (`tree_method="hist"`, `device="cuda"`, `enable_categorical=True`), checks the actual booster device, runs nested-CV multiplier checks, and saves `*_oof.npy` and `*_test.npy`.
@@ -193,14 +193,14 @@ flowchart LR
 
 ---
 
-### Stage 4 — Full 5-Fold Cross-Validation Training
+### Stage 4: Full 5-Fold Cross-Validation Training
 
 16. **`src/run_cv_part1.py`**: Trains and saves 5-fold CV OOF/test arrays for `NN5CV_ResNet_fev2_a025`, `CB5CV_fev2_d8_a035`, and `XGB5CV_fev2_d7_a035`.
 17. **`src/run_cv_part2.py`**: Trains and saves 5-fold CV OOF/test arrays for `XGB5CV_fev1_te_d7_a0` and `LGB5CV_fev1_l127_a035`.
 
 ---
 
-### Stage 5 — Ensembling, Threshold Calibration, and Audits
+### Stage 5: Ensembling, Threshold Calibration, and Audits
 
 ```mermaid
 flowchart TD
@@ -226,12 +226,12 @@ flowchart TD
 
 ---
 
-### Stage 6 — Full-Data Refit and Final Submission Verification
+### Stage 6: Full-Data Refit and Final Submission Verification
 
 25. **`src/predict.py`**: Contains `verify_submission()` and `write_and_verify_submission()`. Enforces all submission checks (`308,267` rows, exact `id,target` header, exact `test.csv` ID order, zero nulls/duplicates, integer targets in `0..6`, and reload check).
 26. **`src/finalize_submission.py`**: Produces **`submissions/submission_final.csv`** (Public LB **`0.803`**).
     - `refit_xgb_full()`, `refit_cb_full()`, `refit_lgb_full()`, and `refit_nn_full()` retrain all `5` models on `100%` of `train.csv` (`150,000` rows, `2` seeds each) on the RTX 4060.
     - Blends `50%` 5-fold CV stacker + `50%` full-data refit stacker, applies OOF `nested_logit` offsets, writes `submissions/submission_final.csv`, and saves `models/final_config.json` and `reports/submission_verification.json`.
-27. **`src/run_testlike_reweight.py`**: Tests importance-weighted log-loss blends on `Full`, `iw10`, `D8–D10`, `D9–D10`, and `D10` (`reports/testlike_reweight_summary.json`).
+27. **`src/run_testlike_reweight.py`**: Tests importance-weighted log-loss blends on `Full`, `iw10`, `D8-D10`, `D9-D10`, and `D10` (`reports/testlike_reweight_summary.json`).
 28. **`src/refit_testlike_parallel.py`**: Produces **`submissions/submission_testlike_reweighted.csv`** (Public LB **`0.8002`**). Uses `ProcessPoolExecutor` to run `24`-thread CPU LightGBM (`run_cpu_lgb`) in parallel with RTX 4060 GPU `NN`, `CB`, and `XGB` (`run_gpu_models`), cutting refit time from `1363.9 s` to `475.4 s`.
 29. **`src/verify_final_submission.py`**: Runs independent integrity checks on `submissions/submission_final.csv` and compares class distributions across `train.csv`, OOF, `submission_cv_ensemble.csv`, and `submission_final.csv` (`reports/final_integrity_and_distributions.json`).
